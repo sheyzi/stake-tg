@@ -55,7 +55,7 @@ async def cmd_id(message: Message) -> None:
 @router.message(Command("reset"))
 async def cmd_reset(message: Message, settings: Settings, store: Storage) -> None:
     user_id = message.from_user.id
-    if settings.admin_ids and user_id not in settings.admin_ids:
+    if settings.admin_reset_only and user_id not in settings.admin_ids:
         await message.answer(texts.NOT_AUTHORIZED)
         return
     removed = store.reset(user_id)

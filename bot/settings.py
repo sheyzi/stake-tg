@@ -15,6 +15,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
+def _parse_bool(raw: str) -> bool:
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
 def _parse_admin_ids(raw: str) -> tuple[int, ...]:
     ids: list[int] = []
     for chunk in raw.replace(";", ",").split(","):
@@ -44,6 +48,7 @@ class Settings:
     bot_token: str
     stake_url: str
     admin_ids: tuple[int, ...]
+    admin_reset_only: bool
     db_path: Path
     banner_path: Path
     gift_path: Path
@@ -78,6 +83,9 @@ class Settings:
             bot_token=token,
             stake_url=stake_url,
             admin_ids=_parse_admin_ids(os.getenv("ADMIN_IDS", "")),
+            admin_reset_only=_parse_bool(
+                os.getenv("ADMIN_RESET_ONLY") or os.getenv("admin_reset_only") or ""
+            ),
             db_path=_resolve_path(os.getenv("DB_PATH", ""), BASE_DIR / "data" / "bot.db"),
             banner_path=_resolve_banner(BASE_DIR / "assets"),
             gift_path=BASE_DIR / "assets" / "gift.png",
