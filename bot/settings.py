@@ -31,6 +31,14 @@ def _resolve_path(raw: str, default: Path) -> Path:
     return path
 
 
+def _resolve_banner(assets_dir: Path) -> Path:
+    for name in ("banner.jpg", "banner.jpeg", "banner.png", "banner.webp"):
+        candidate = assets_dir / name
+        if candidate.exists():
+            return candidate
+    return assets_dir / "banner.png"
+
+
 @dataclass(frozen=True)
 class Settings:
     bot_token: str
@@ -71,7 +79,7 @@ class Settings:
             stake_url=stake_url,
             admin_ids=_parse_admin_ids(os.getenv("ADMIN_IDS", "")),
             db_path=_resolve_path(os.getenv("DB_PATH", ""), BASE_DIR / "data" / "bot.db"),
-            banner_path=BASE_DIR / "assets" / "banner.png",
+            banner_path=_resolve_banner(BASE_DIR / "assets"),
             gift_path=BASE_DIR / "assets" / "gift.png",
             processing_delay=processing_delay,
         )
