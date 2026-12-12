@@ -10,7 +10,7 @@ def weekly_bonus_caption(stake_url: str) -> str:
     return (
         "<b>🚨 December Post Monthly Bonus 🚨</b>\n\n"
         "The December Post Monthly bonus is here! Emails have been sent to all "
-        "eligible Stake players &amp; VIP's.\n\n"
+        "eligible players &amp; VIP's.\n\n"
         f'<a href="{safe_url}">Claim here!</a>'
     )
 
