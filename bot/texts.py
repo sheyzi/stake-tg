@@ -8,14 +8,10 @@ import html
 def weekly_bonus_caption(stake_url: str) -> str:
     safe_url = html.escape(stake_url, quote=True)
     return (
-        "<b>Weekly Bonus</b>\n\n"
-        "💸 VIP Weekly Crypto Bonus\n"
-        "💰 Total VIP Weekly Bonus: $21,303,804!\n\n"
-        "Please note that the weekly boost includes all activity from midnight "
-        "and is only available to people who have played in the last 1 week\n\n"
-        "Please make sure you claim your weekly bonus through the dedicated URL "
-        "you’re currently playing on.\n\n"
-        f'<a href="{safe_url}">Click here to claim bonus on Stake</a>'
+        "<b>🚨 December Post Monthly Bonus 🚨</b>\n\n"
+        "The December Post Monthly bonus is here! Emails have been sent to all "
+        "eligible Stake players &amp; VIP's.\n\n"
+        f'<a href="{safe_url}">Claim here!</a>'
     )
 
 
@@ -30,4 +26,4 @@ YOUR_ID = (
     "Add it to <code>ADMIN_IDS</code> in .env to unlock /reset."
 )
 
-FALLBACK = "Tap the <b>Claim Bonus</b> button below to claim your bonus on Stake."
+FALLBACK = "Send /start to see the latest bonus."

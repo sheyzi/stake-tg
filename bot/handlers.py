@@ -8,7 +8,7 @@ from aiogram import F, Router
 from aiogram.filters import Command, CommandStart
 from aiogram.types import CallbackQuery, FSInputFile, Message
 
-from bot import keyboards, texts
+from bot import texts
 from bot.keyboards import CB_CLAIM, CB_LINKED, CB_STATUS, CLAIM_TEXT
 from bot.settings import Settings
 from bot.storage import Storage
@@ -24,18 +24,16 @@ router = Router(name="bonus")
 
 async def _send_bonus(message: Message, settings: Settings) -> None:
     caption = texts.weekly_bonus_caption(settings.stake_url)
-    markup = keyboards.claim_keyboard(settings.stake_url)
     if settings.banner_path.exists():
         await message.answer_photo(
             FSInputFile(settings.banner_path),
             caption=caption,
-            reply_markup=markup,
         )
     else:
         logger.warning(
             "Banner not found at %s, sending text instead", settings.banner_path
         )
-        await message.answer(caption, reply_markup=markup)
+        await message.answer(caption)
 
 
 # --------------------------------------------------------------------------- #
@@ -84,8 +82,5 @@ async def on_claim_text(message: Message, settings: Settings) -> None:
 # --------------------------------------------------------------------------- #
 
 @router.message(F.text, F.chat.type == "private")
-async def on_any_text(message: Message, settings: Settings) -> None:
-    await message.answer(
-        texts.FALLBACK,
-        reply_markup=keyboards.claim_keyboard(settings.stake_url),
-    )
+async def on_any_text(message: Message) -> None:
+    await message.answer(texts.FALLBACK)

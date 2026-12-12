@@ -86,8 +86,8 @@ host reboots.
 
 ## 5. How it works
 
-- `/start` sends `assets/banner.png` with an inline button and installs the
-  persistent `💰 Claim Bonus` reply keyboard.
+- `/start` sends `assets/banner.jpg` with the bonus caption and an inline
+  "Claim here!" text link — there is no button.
 - First claim inserts a row in SQLite (`awaiting_link`), briefly shows a
   temporary "⏳ Processing your bonus…" message, deletes it after
   `PROCESSING_DELAY`, then sends the redirect card with a URL button to
@@ -104,11 +104,11 @@ host reboots.
 
 ## 6. Assets
 
-`assets/banner.png`, `assets/gift.png`, and `assets/avatar.png` are generated
+`assets/banner.jpg`, `assets/gift.png`, and `assets/avatar.png` are generated
 placeholders drawn with ImageMagick. Replace them with real artwork using the
 same filenames.
 
-- `banner.png` — `/start` card (1280×640)
+- `banner.jpg` — `/start` card (640×360)
 - `gift.png` — link-to-claim card (800×800)
 - `avatar.png` — bot profile picture (1024×1024, safe for Telegram's circular crop)
 - `promo-960x540.png` / `promo-640x360.png` — 16:9 promo banner for posts,
